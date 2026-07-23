@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cfworker-acme",
+  "main": "src/cfapp.ts",
+  "compatibility_date": "2025-03-10",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "DB_SOURCE": "d1",
+    "MAIL_KEYS": " ",
+    "MAIL_SEND": "noreply@example.com",
+    "AUTH_KEYS": " ",
+    "SITE_KEYS": " ",
+    "DCV_AGENT": " ",
+    "DCV_EMAIL": "account@example.com",
+    "DCV_TOKEN": " ",
+    "DCV_ZONES": " ",
+    "GTS_useIt": " ",
+    "GTS_keyMC": " ",
+    "GTS_keyID": " ",
+    "GTS_KeyTS": " ",
+    "SSL_useIt": "true",
+    "SSL_keyMC": " ",
+    "SSL_keyID": " ",
+    "SSL_KeyTS": " ",
+    "ZRO_useIt": "true",
+    "ZRO_keyMC": " ",
+    "ZRO_keyID": " ",
+    "ZRO_KeyTS": " "
+  },
+  "site": {
+    "bucket": "./public"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB_CF",
+      "database_name": "acme-db",
+      "database_id": "2de3b2d2-1a6c-49e9-9b4b-277fbbe6ee0f"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "triggers": {
+    "crons": [
+      "*/1 * * * *"
+    ]
+  }
+}
